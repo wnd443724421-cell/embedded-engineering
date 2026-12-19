@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="397" viewBox="0 0 760 397" role="img" aria-labelledby="title desc">
+<title id="title">同一个名字先后对应两张网卡</title><desc id="desc">旧网卡改名后解除绑定，新网卡改为 usb0 后接管出口。旧网卡注销时，按索引判断后保留新绑定。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="758" height="395" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+<g font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+<text x="97" y="38" text-anchor="middle" font-size="18" font-weight="600" fill="#23354a">设备事件</text>
+<text x="330" y="38" text-anchor="middle" font-size="18" font-weight="600" fill="#23354a">接口名变化及索引</text>
+<text x="611" y="38" text-anchor="middle" font-size="18" font-weight="600" fill="#23354a">g_uplink_ifindex</text>
+<text x="97" y="88" text-anchor="middle" font-size="16" font-weight="600" fill="#23354a">REGISTER</text>
+<rect x="181" y="56" width="290" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="326.0" y="88.0" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">usb0  ·  7</text>
+<path d="M471 82H496" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="497" y="56" width="235" height="52" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-width="1.5"/>
+<text x="614.5" y="88.0" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">0 → 7    绑定</text>
+<path d="M614 108V130" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="97" y="163" text-anchor="middle" font-size="16" font-weight="600" fill="#23354a">CHANGENAME</text>
+<rect x="181" y="131" width="290" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="326.0" y="163.0" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">usb0 → wan0  ·  7</text>
+<path d="M471 157H496" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="497" y="131" width="235" height="52" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="614.5" y="163.0" text-anchor="middle" font-size="19" font-weight="600" fill="#b91c1c">7 → 0    解绑</text>
+<path d="M614 183V205" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="97" y="238" text-anchor="middle" font-size="16" font-weight="600" fill="#23354a">CHANGENAME</text>
+<rect x="181" y="206" width="290" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="326.0" y="238.0" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">eth2 → usb0  ·  12</text>
+<path d="M471 232H496" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="497" y="206" width="235" height="52" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-width="1.5"/>
+<text x="614.5" y="238.0" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">0 → 12   绑定</text>
+<path d="M614 258V280" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="97" y="313" text-anchor="middle" font-size="16" font-weight="600" fill="#23354a">UNREGISTER</text>
+<rect x="181" y="281" width="290" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="326.0" y="313.0" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">wan0  ·  7</text>
+<path d="M471 307H496" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="497" y="281" width="235" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="614.5" y="313.0" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">12 → 12   保留</text>
+<text x="380" y="374" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">旧设备的索引 7 与当前绑定的 12 不同，不能清空新绑定</text>
+</g></svg>

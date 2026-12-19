@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="338" viewBox="0 0 760 338" role="img" aria-labelledby="title desc">
+<title id="title">谁在链上，谁随事件传入</title><desc id="desc">三个网络接口由网络核心管理。usb0 的注销事件通过通知链依次交给订阅者，Fast NAT 是其中一个订阅者。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="758" height="336" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+<g font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+<rect x="25" y="22" width="186" height="68" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="118.0" y="49.0" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">eth0</text>
+<text x="118.0" y="75.0" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">以太网接口</text>
+<rect x="252" y="22" width="256" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="380.0" y="49.0" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">usb0  ·  ifindex = 7</text>
+<text x="380.0" y="75.0" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">本次注销的网络接口</text>
+<rect x="549" y="22" width="186" height="68" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="642.0" y="49.0" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">tun0</text>
+<text x="642.0" y="75.0" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">虚拟网络接口</text>
+<path d="M380 90V115" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="121" y="116" width="518" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="380.0" y="146.0" text-anchor="middle" font-size="18" font-weight="600" fill="#23354a">call_netdevice_notifiers(NETDEV_UNREGISTER, dev)</text>
+<path d="M121 140H91V211" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="380" y="193" text-anchor="middle" font-size="17" font-weight="400" fill="#23354a">netdev_chain 中的订阅者（顺序示意）</text>
+<rect x="22" y="212" width="170" height="70" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="107.0" y="240.0" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">订阅者 A</text>
+<text x="107.0" y="266.0" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">notifier_block</text>
+<rect x="236" y="212" width="288" height="70" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-width="1.5"/>
+<text x="380.0" y="240.0" text-anchor="middle" font-size="20" font-weight="600" fill="#23354a">Fast NAT</text>
+<text x="380.0" y="266.0" text-anchor="middle" font-size="18" font-weight="400" fill="#334155">g_uplink_notifier</text>
+<rect x="568" y="212" width="170" height="70" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="653.0" y="240.0" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">订阅者 B</text>
+<text x="653.0" y="266.0" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">notifier_block</text>
+<path d="M192 247H235" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M524 247H567" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="380" y="315" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">链上保存回调节点，发生事件的网卡通过参数传入</text>
+</g></svg>

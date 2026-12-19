@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="372" viewBox="0 0 760 372" role="img" aria-labelledby="title desc">
+<title id="title">设备事件更新索引，报文处理读取索引</title><desc id="desc">回调写入当前索引。入站报文使用入接口索引，出站报文使用出接口索引，匹配后进入各自的公网规则。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="758" height="370" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+<g font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+<rect x="25" y="21" width="306" height="75" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="178.0" y="51.5" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">网络设备回调</text>
+<text x="178.0" y="77.5" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">接口改名为 usb0，ifindex = 12</text>
+<path d="M331 59H428" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="380" y="43" text-anchor="middle" font-size="16" font-weight="400" fill="#23354a">写入</text>
+<rect x="429" y="21" width="306" height="75" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-width="1.5"/>
+<text x="582.0" y="51.5" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">g_uplink_ifindex</text>
+<text x="582.0" y="77.5" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">当前值为 12</text>
+<path d="M582 96V124H195V164" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M582 124V164" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="380" y="150" text-anchor="middle" font-size="17" font-weight="400" fill="#23354a">读出索引，分别比较入接口和出接口</text>
+<rect x="25" y="165" width="340" height="65" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="195.0" y="190.5" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">PRE_ROUTING</text>
+<text x="195.0" y="216.5" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">state-&gt;in-&gt;ifindex == 12</text>
+<path d="M195 230V255" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="25" y="256" width="340" height="65" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="195.0" y="281.5" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">UPLINK_RX</text>
+<text x="195.0" y="307.5" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">检查是否需要反向转换</text>
+<rect x="395" y="165" width="340" height="65" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="565.0" y="190.5" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">POST_ROUTING</text>
+<text x="565.0" y="216.5" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">state-&gt;out-&gt;ifindex == 12</text>
+<path d="M565 230V255" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="395" y="256" width="340" height="65" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="565.0" y="281.5" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">UPLINK_TX</text>
+<text x="565.0" y="307.5" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">检查是否需要源地址转换</text>
+<text x="380" y="349" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">通知回调维护出口身份，具体报文由 Netfilter 钩子处理</text>
+</g></svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="395" viewBox="0 0 760 395" role="img" aria-labelledby="title desc">
+<title id="title">先启动 Fast NAT 还是先接入网卡</title><desc id="desc">左侧注册时仅回放给新订阅者，右侧设备出现时遍历通知链。两条路径均可以更新同一个出口索引。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="758" height="393" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+<g font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif">
+<rect x="25" y="18" width="340" height="45" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="195.0" y="46.5" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">先有 usb0，后启动 NAT</text>
+<rect x="25" y="83" width="340" height="65" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="195.0" y="108.5" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">注册 Fast NAT 通知节点</text>
+<text x="195.0" y="134.5" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">register_netdevice_notifier()</text>
+<rect x="25" y="173" width="340" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="195.0" y="199.0" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">遍历已存在的网卡</text>
+<text x="195.0" y="225.0" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">只回调新注册的节点</text>
+<path d="M195 63V82" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M195 148V172" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M195 239V267H380V284" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="395" y="18" width="340" height="45" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="565.0" y="46.5" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">先启动 NAT，后有 usb0</text>
+<rect x="395" y="83" width="340" height="65" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="565.0" y="108.5" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">驱动注册新网卡</text>
+<text x="565.0" y="134.5" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">register_netdevice()</text>
+<rect x="395" y="173" width="340" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="565.0" y="199.0" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">网络核心遍历通知链</text>
+<text x="565.0" y="225.0" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">依次回调链上的节点</text>
+<path d="M565 63V82" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M565 148V172" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M565 239V267H380V284" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M380 16V243" fill="none" stroke="#94a3b8" stroke-dasharray="5 6"/>
+<rect x="133" y="285" width="494" height="62" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-width="1.5"/>
+<text x="380.0" y="309.0" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">Fast NAT 收到 NETDEV_REGISTER</text>
+<text x="380.0" y="335.0" text-anchor="middle" font-size="17" font-weight="400" fill="#334155">dev-&gt;name = &quot;usb0&quot;       dev-&gt;ifindex = 7</text>
+<text x="380" y="372" text-anchor="middle" font-size="19" font-weight="600" fill="#23354a">两种启动顺序共用同一个回调，出口索引都能从 0 更新为 7</text>
+</g></svg>
