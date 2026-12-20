@@ -151,9 +151,17 @@ void linkg_fast_nat_uplink_stop(void)
 }
 ```
 
-`unregister_netdev()` 注销一张网卡。`unregister_netdevice_notifier()` 移除一个订阅者。停止 Fast NAT 后，`usb0` 仍然可以存在。
+假设 Fast NAT 正绑定 `usb0`，出口索引为 7。下面两条路径都会让 `_linkg_fast_nat_uplink_notify()` 收到 `NETDEV_UNREGISTER`，但注销的对象不同。
 
-Linux 5.4.61 移除订阅节点后，还会针对已有设备向该节点发送清理通知，其中包括 `NETDEV_UNREGISTER`。因此，即使网卡没有拔出，停止监听期间也可能进入同一个回调。
+| 对照项 | 拔掉 `usb0` | 停止 Fast NAT，`usb0` 仍连接 |
+|---|---|---|
+| 入口 | [`unregister_netdev()` 的设备注销路径](https://github.com/gregkh/linux/blob/v5.4.61/net/core/dev.c#L7984-L8025) | [`unregister_netdevice_notifier()`](https://github.com/gregkh/linux/blob/v5.4.61/net/core/dev.c#L1519-L1545) |
+| 先移除什么 | `usb0` 从设备列表移除，并进入 `NETREG_UNREGISTERING` | `g_uplink_notifier` 从通知链移除，设备列表不变 |
+| 谁收到通知 | 网络核心沿通知链分发该设备的注销事件 | 内核遍历仍存在的设备，只对刚移除的订阅者直接调用清理回调 |
+| Fast NAT 怎么处理 | 当前索引匹配，`g_uplink_ifindex` 从 7 清到 0；继续监听 | 同一个回调按索引清零，随后 `linkg_fast_nat_uplink_stop()` 再将索引置 0；不再监听 |
+| 用户态看到什么 | `ip monitor link` 可看到 `usb0` 被删除 | 停止监听本身不会产生 `usb0` 的 `RTM_DELLINK` |
+
+**Fast NAT 的 `ifindex=7->0` 日志只说明出口解绑，不能单独作为网卡拔出的证据。**
 
 - **资源有效期**。注册前准备好配置，注销返回后再释放回调依赖的资源。Fast NAT 停止时先撤销 Netfilter 钩子并调用 `synchronize_net()`，再停止出口监听。
 - **锁的顺序**。启动和停止时，调用者已持有 `control_lock`。如果同步回调再次申请这把互斥锁，调用者会等待自己释放锁。
